@@ -9,9 +9,13 @@ const authRoutes = require('./routes/auth');
 const patientRoutes = require('./routes/patients');
 const doctorRoutes = require('./routes/doctors');
 const mappingRoutes = require('./routes/mappings');
+const searchRoutes = require('./routes/search');
+const analyticsRoutes = require('./routes/analytics');
+const docsRoutes = require('./routes/docs');
 
 // Import middleware
 const errorHandler = require('./middleware/errorHandler');
+const { generalLimiter, authLimiter, createLimiter } = require('./middleware/rateLimiter');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -46,11 +50,17 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Apply rate limiting
+app.use(generalLimiter);
+
 // API routes
-app.use('/api/auth', authRoutes);
-app.use('/api/patients', patientRoutes);
-app.use('/api/doctors', doctorRoutes);
+app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/patients', createLimiter, patientRoutes);
+app.use('/api/doctors', createLimiter, doctorRoutes);
 app.use('/api/mappings', mappingRoutes);
+app.use('/api/search', searchRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/docs', docsRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {

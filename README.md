@@ -4,6 +4,7 @@ A comprehensive healthcare backend system built with Node.js, Express.js, and Po
 
 ## Features
 
+### Core Features
 - 🔐 JWT-based authentication system
 - 👥 User registration and login
 - 🏥 Patient management (CRUD operations)
@@ -13,6 +14,15 @@ A comprehensive healthcare backend system built with Node.js, Express.js, and Po
 - 📊 PostgreSQL database integration
 - ✅ Input validation and error handling
 - 🔒 Environment-based configuration
+
+### Advanced Features
+- 🚦 **API Rate Limiting** - Prevents abuse with different limits for different endpoints
+- 🔍 **Advanced Search & Filtering** - Smart search across patients and doctors with multiple criteria
+- 📊 **Analytics Dashboard** - Real-time statistics and data insights
+- 📚 **Interactive API Documentation** - Self-documenting API with complete endpoint reference
+- 🔒 **Enhanced Security** - Rate limiting, input validation, and secure error handling
+- ⚡ **Performance Optimization** - Database indexing and efficient SQL queries
+- 📈 **Data Analytics** - Age distribution, specialization analysis, and activity tracking
 
 ## Tech Stack
 
@@ -75,6 +85,43 @@ A comprehensive healthcare backend system built with Node.js, Express.js, and Po
    ```
 
 The API will be available at `http://localhost:3000`
+
+## 🚀 Advanced Features Implementation
+
+### 1. API Rate Limiting & Security
+- **General API Limiting**: 100 requests per 15 minutes per IP
+- **Authentication Limiting**: 5 login attempts per 15 minutes per IP
+- **Creation Limiting**: 10 create operations per minute per IP
+- **Security Headers**: Helmet.js for security headers
+- **Input Validation**: Comprehensive validation using express-validator
+
+### 2. Advanced Search & Filtering System
+- **Patient Search**: Search by name, email, age range, doctor specialization
+- **Doctor Search**: Filter by specialization, experience range, name
+- **Global Search**: Search across all entities with intelligent results
+- **Sorting Options**: Multiple sort fields with ascending/descending order
+- **Performance Optimized**: Database indexes for fast search queries
+
+### 3. Analytics Dashboard
+- **Real-time Statistics**: Patient counts, doctor stats, mapping data
+- **Age Distribution Analysis**: Patient demographics visualization
+- **Specialization Insights**: Doctor expertise distribution
+- **Activity Timeline**: Recent actions and changes
+- **Data Aggregation**: Complex SQL queries for meaningful insights
+
+### 4. Interactive API Documentation
+- **Self-documenting API**: Complete endpoint reference at `/api/docs`
+- **Request/Response Examples**: Clear documentation with examples
+- **Authentication Guide**: JWT token usage instructions
+- **Error Code Reference**: Comprehensive error handling documentation
+- **Live API Testing**: Ready-to-use examples for testing
+
+### 5. Performance Optimizations
+- **Database Indexing**: Strategic indexes for fast queries
+- **Query Optimization**: Efficient SQL with proper joins
+- **Connection Pooling**: PostgreSQL connection management
+- **Error Handling**: Comprehensive error responses
+- **Input Sanitization**: Security-first data processing
 
 ## API Documentation
 
@@ -285,6 +332,70 @@ DELETE /api/mappings/1
 Authorization: Bearer <token>
 ```
 
+### 5. Search APIs
+
+#### Search Patients
+```http
+GET /api/search/patients?q=john&age_min=18&age_max=65&specialization=cardiology&sort_by=name&order=asc
+Authorization: Bearer <token>
+```
+
+#### Search Doctors
+```http
+GET /api/search/doctors?q=dr&specialization=cardiology&experience_min=5&sort_by=experience_years&order=desc
+Authorization: Bearer <token>
+```
+
+#### Global Search
+```http
+GET /api/search/global?q=john
+Authorization: Bearer <token>
+```
+
+### 6. Analytics APIs
+
+#### Dashboard Statistics
+```http
+GET /api/analytics/dashboard
+Authorization: Bearer <token>
+```
+
+#### Patient Age Distribution
+```http
+GET /api/analytics/patients/age-distribution
+Authorization: Bearer <token>
+```
+
+#### Doctor Specialization Analysis
+```http
+GET /api/analytics/doctors/specialization
+Authorization: Bearer <token>
+```
+
+### 7. API Documentation
+
+#### Get Complete API Documentation
+```http
+GET /api/docs
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Healthcare Backend API Documentation",
+  "version": "1.0.0",
+  "endpoints": {
+    "authentication": { ... },
+    "patients": { ... },
+    "doctors": { ... },
+    "mappings": { ... },
+    "search": { ... },
+    "analytics": { ... }
+  }
+}
+```
+
 ## Error Handling
 
 The API returns consistent error responses:
@@ -358,6 +469,42 @@ The API returns consistent error responses:
 - CORS protection
 - Helmet for security headers
 - Environment-based configuration
+- **API Rate Limiting** with different limits for different endpoints
+- **Request validation** with express-validator
+- **Secure error handling** without exposing sensitive information
+
+## 🛠️ Technical Implementation Details
+
+### Database Design
+- **Normalized Schema**: Proper foreign key relationships
+- **Strategic Indexing**: Optimized for search and filtering operations
+- **Data Integrity**: Constraints and validation at database level
+- **Performance**: Indexed columns for fast queries
+
+### API Architecture
+- **RESTful Design**: Consistent endpoint naming and HTTP methods
+- **Middleware Stack**: Authentication, validation, rate limiting, error handling
+- **Modular Structure**: Separated routes, middleware, and utilities
+- **Error Handling**: Comprehensive error responses with proper HTTP status codes
+
+### Security Implementation
+- **JWT Authentication**: Secure token-based authentication
+- **Rate Limiting**: Multiple tiers of rate limiting for different operations
+- **Input Validation**: Server-side validation for all inputs
+- **SQL Injection Prevention**: Parameterized queries throughout
+- **CORS Configuration**: Proper cross-origin resource sharing setup
+
+### Performance Optimizations
+- **Database Indexing**: Strategic indexes on frequently queried columns
+- **Query Optimization**: Efficient SQL queries with proper joins
+- **Connection Pooling**: PostgreSQL connection management
+- **Response Caching**: Optimized response structures
+
+### Code Quality
+- **Modular Architecture**: Clean separation of concerns
+- **Error Handling**: Comprehensive error handling throughout
+- **Input Validation**: Robust validation using express-validator
+- **Documentation**: Self-documenting API with examples
 
 ## Testing
 
@@ -410,7 +557,34 @@ curl -X POST http://localhost:3000/api/auth/register \
 
 This project is licensed under the MIT License.
 
+## 🌟 What Makes This Project Special
+
+### Production-Ready Features
+- **Enterprise-level security** with rate limiting and input validation
+- **Scalable architecture** with proper database indexing and query optimization
+- **Comprehensive error handling** with meaningful error messages
+- **Self-documenting API** with interactive documentation
+
+### Advanced Technical Implementation
+- **Complex SQL queries** with joins, aggregations, and filtering
+- **Performance optimization** with strategic database indexing
+- **Security-first approach** with multiple layers of protection
+- **Modular code structure** for maintainability and scalability
+
+### Real-World Application
+- **Practical search functionality** that users would actually need
+- **Analytics dashboard** for business insights
+- **Rate limiting** to prevent API abuse
+- **Comprehensive validation** for data integrity
+
+### Interview-Ready Features
+- **Clean, readable code** with proper documentation
+- **Security best practices** implementation
+- **Database optimization** techniques
+- **API design patterns** following REST principles
+- **Error handling** strategies
+- **Performance considerations** in implementation
+
 ## Author
 
 **Sarthak Garg** - E22CSEU1335
-# Updated by Sarthak Garg

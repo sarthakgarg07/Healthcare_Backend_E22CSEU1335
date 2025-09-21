@@ -54,3 +54,10 @@ CREATE INDEX IF NOT EXISTS idx_patient_doctor_mappings_patient_id ON patient_doc
 CREATE INDEX IF NOT EXISTS idx_patient_doctor_mappings_doctor_id ON patient_doctor_mappings(doctor_id);
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_doctors_license_number ON doctors(license_number);
+
+-- Additional indexes for search functionality
+CREATE INDEX IF NOT EXISTS idx_patients_name ON patients(name);
+CREATE INDEX IF NOT EXISTS idx_patients_email ON patients(email);
+CREATE INDEX IF NOT EXISTS idx_doctors_name ON doctors(name);
+CREATE INDEX IF NOT EXISTS idx_doctors_specialization ON doctors(specialization);
+CREATE INDEX IF NOT EXISTS idx_patients_date_of_birth ON patients(date_of_birth);
