@@ -33,7 +33,7 @@ A comprehensive healthcare backend system built with Node.js, Express.js, and Po
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/sarthakgarg07/Healthcare_Backend_E22CSEU1335
    cd Healthcare_Backend_E22CSEU1335
    ```
 
